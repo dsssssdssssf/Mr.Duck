@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0d13">
+<meta name="description" content="MR. DUCK — the boss of the pond. A premium glassmorphism experience with a fixed cinematic film background and a legendary rapper gallery.">
+<title>MR. DUCK — The Pond Empire</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%86%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@1,500;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ BASE ============ */
+:root{
+  --ink:#0a0d13;
+  --gold:#e6c26e;
+  --gold-2:#f7e7b0;
+  --cream:#f4f1ea;
+  --glass-brd:rgba(255,255,255,.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+html,body{overflow-x:hidden}
+body{
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--ink);
+  color:var(--cream);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+::selection{background:rgba(230,194,110,.85);color:#1a1305}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0a0d13}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#3a3f4d,#22262f);border-radius:99px;border:2px solid #0a0d13}
+::-webkit-scrollbar-thumb:hover{background:#4a5164}
+
+/* ============ FIXED BACKGROUND FILM ============ */
+.bg-video{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  z-index:-2;
+  pointer-events:none;
+}
+.bg-overlay{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(7,10,16,.48) 0%,rgba(7,10,16,.3) 42%,rgba(7,10,16,.55) 100%),
+    radial-gradient(140% 100% at 50% 0%,transparent 42%,rgba(5,8,12,.6) 100%);
+}
+
+/* ============ GLASS ============ */
+.glass{
+  background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(22px) saturate(170%);
+  backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--glass-brd);
+  box-shadow:
+    0 12px 40px rgba(0,0,0,.4),
+    inset 0 1px 0 rgba(255,255,255,.28),
+    inset 0 -1px 0 rgba(0,0,0,.15);
+}
+.gold-text{
+  background:linear-gradient(180deg,#fff3d6 0%,#eed08a 48%,#c89a3f 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* ============ HERO ============ */
+.section{padding:clamp(70px,12vh,130px) 0;position:relative}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.hero{
+  min-height:100vh;min-height:100svh;
+  display:grid;place-items:center;text-align:center;position:relative;
+  padding:clamp(60px,10vh,110px) 5vw clamp(76px,11vh,120px);
+}
+.profile-wrap{will-change:transform;display:inline-block}
+.profile-float{animation:bob 6s ease-in-out infinite;position:relative;display:inline-block}
+
+/* ============ دائرة MR. DUCK ============ */
+.profile-ring{
+  width:clamp(150px,24vw,230px);aspect-ratio:1;border-radius:50%;
+  position:relative;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.05));
+  -webkit-backdrop-filter:blur(20px) saturate(170%);
+  backdrop-filter:blur(20px) saturate(170%);
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:
+    0 18px 60px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.3);
+  transform-style:preserve-3d;
+  transition:box-shadow .35s ease;
+}
+.ring-spin{
+  position:absolute;inset:-2px;border-radius:50%;z-index:2;pointer-events:none;
+  background:conic-gradient(from 0deg,
+    transparent 0deg 120deg,
+    rgba(230,194,110,0) 150deg,
+    rgba(230,194,110,.95) 185deg,
+    rgba(247,231,176,1) 200deg,
+    rgba(230,194,110,0) 235deg,
+    transparent 260deg 360deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+  animation:spin 7s linear infinite;
+}
+.profile-img{
+  width:calc(100% - 24px);height:calc(100% - 24px);
+  border-radius:50%;object-fit:cover;display:block;position:relative;z-index:1;
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.16),rgba(255,255,255,.04));
+  box-shadow:0 12px 44px rgba(0,0,0,.5);
+}
+.profile-glow{
+  position:absolute;inset:-14%;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,rgba(230,194,110,.22),transparent 66%);
+  filter:blur(10px);animation:pulse 4.5s ease-in-out infinite;
+}
+.hero-text{margin-top:clamp(22px,3.5vh,36px);will-change:transform}
+.hero-kicker{
+  font-size:clamp(.58rem,1.7vw,.76rem);font-weight:500;letter-spacing:.5em;
+  color:var(--gold);text-transform:uppercase;
+}
+.hero-title{
+  font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;
+  font-size:clamp(3.4rem,11vw,7rem);line-height:.95;letter-spacing:.1em;
+  margin-top:10px;
+  filter:drop-shadow(0 8px 30px rgba(230,194,110,.22));
+}
+.hero-sub{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;
+  font-size:clamp(1.02rem,2.7vw,1.44rem);color:rgba(244,241,234,.9);
+  margin-top:clamp(14px,2.4vh,22px);
+}
+.hero-sub::before,.hero-sub::after{content:'';height:1px;width:clamp(28px,7vw,76px)}
+.hero-sub::before{background:linear-gradient(90deg,transparent,rgba(230,194,110,.85))}
+.hero-sub::after{background:linear-gradient(90deg,rgba(230,194,110,.85),transparent)}
+.hero-tag{
+  margin-top:clamp(14px,2.6vh,22px);
+  font-size:clamp(.6rem,1.8vw,.78rem);font-weight:300;
+  letter-spacing:.3em;text-transform:uppercase;color:rgba(244,241,234,.62);
+}
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:.6rem;letter-spacing:.4em;color:rgba(244,241,234,.55);
+  text-decoration:none;
+}
+.scroll-cue::after{
+  content:'';width:1px;height:36px;
+  background:linear-gradient(180deg,rgba(230,194,110,.9),transparent);
+  animation:drip 1.9s ease-in-out infinite;
+}
+
+/* ============ SECTION HEADS ============ */
+.sec-head{text-align:center;margin-bottom:clamp(26px,5vw,48px)}
+.sec-kicker{
+  font-size:clamp(.55rem,1.5vw,.68rem);font-weight:500;letter-spacing:.4em;
+  color:var(--gold);text-transform:uppercase;
+}
+.sec-title{
+  font-family:'Bebas Neue',Impact,sans-serif;
+  font-size:clamp(2rem,5vw,3.4rem);letter-spacing:.09em;line-height:1.05;
+  margin-top:6px;
+}
+.sec-sub{
+  font-family:'Playfair Display',Georgia,serif;font-style:italic;
+  font-size:clamp(.88rem,2vw,1.08rem);color:rgba(244,241,234,.78);margin-top:8px;
+}
+
+/* ============ GALLERY ============ */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:clamp(16px,2.4vw,26px);
+}
+
+/* ============ بطاقات 3D — موحّدة على الكل ============ */
+.card{
+  --rx:0deg;
+  --ry:0deg;
+  --mx:50%;
+  --my:50%;
+  border-radius:22px;
+  overflow:hidden;
+  position:relative;
+  transform-style:preserve-3d;
+  transform:perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease;
+  will-change:transform;
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.4),
+    inset 0 1px 0 rgba(255,255,255,.22);
+  /* منع تحويل اللمس لسكرول أثناء تحريك الإصبع فوق الصورة */
+  touch-action:none;
+}
+.card:hover{
+  border-color:rgba(230,194,110,.6);
+  box-shadow:
+    0 30px 60px rgba(0,0,0,.6),
+    0 0 50px rgba(230,194,110,.22),
+    inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+.card::before{
+  content:'';
+  position:absolute;inset:0;z-index:3;pointer-events:none;
+  border-radius:inherit;
+  background:radial-gradient(
+    circle at var(--mx) var(--my),
+    rgba(255,255,255,.32) 0%,
+    rgba(255,255,255,.12) 18%,
+    transparent 45%
+  );
+  opacity:0;
+  transition:opacity .35s ease;
+  mix-blend-mode:overlay;
+}
+.card:hover::before,
+.card.is-active::before{opacity:1}
+
+.card-media{
+  aspect-ratio:3/4;overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.16);
+  background:rgba(9,12,18,.35);
+  position:relative;
+}
+.card-media img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.card-media img.fit-contain{object-fit:contain}
+
+.card-body{
+  padding:clamp(16px,2.4vw,24px);
+  position:relative;z-index:2;
+}
+.card-body h3{
+  font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;
+  font-size:clamp(1.5rem,2.6vw,1.9rem);letter-spacing:.1em;color:#f7f3e8;
+}
+.tag{
+  display:inline-block;margin-top:8px;padding:5px 14px;border-radius:999px;
+  border:1px solid rgba(230,194,110,.45);background:rgba(230,194,110,.12);
+  color:var(--gold);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;
+  font-weight:500;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.card-body p{
+  margin-top:13px;font-size:clamp(.8rem,1.9vw,.88rem);font-weight:300;
+  line-height:1.7;color:rgba(244,241,234,.76);
+}
+
+.featured{
+  margin-top:clamp(30px,5vw,48px);
+  display:flex;
+  justify-content:center;
+}
+.featured-card{
+  width:calc(50% - clamp(8px,1.2vw,13px));
+  max-width:440px;
+  border-color:rgba(230,194,110,.45);
+}
+.featured-card .card-media{aspect-ratio:1/1}
+
+/* ============ FOOTER ============ */
+.footer{
+  text-align:center;padding:clamp(34px,6vw,60px) 5vw clamp(44px,7vw,68px);
+  background:linear-gradient(180deg,transparent,rgba(6,9,14,.88));
+}
+.footer b{
+  font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;
+  letter-spacing:.24em;font-size:1.05rem;color:var(--gold-2);
+}
+.footer p{font-size:.72rem;font-weight:300;color:rgba(244,241,234,.55);margin-top:9px;line-height:1.7}
+
+/* ============ MUSIC PILL ============ */
+.music-pill{
+  position:fixed;left:clamp(14px,3vw,28px);bottom:clamp(14px,3vw,28px);z-index:150;
+  display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:18px;
+}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px;min-width:16px}
+.eq span{
+  width:3px;height:30%;border-radius:2px;
+  background:linear-gradient(180deg,var(--gold-2),var(--gold));
+  animation:eq .8s ease-in-out infinite alternate;
+}
+.eq span:nth-child(2){animation-delay:.15s}
+.eq span:nth-child(3){animation-delay:.3s}
+.eq span:nth-child(4){animation-delay:.45s}
+@keyframes eq{from{height:22%}to{height:100%}}
+.music-pill.is-muted .eq span{animation-play-state:paused;height:22%;opacity:.45}
+.track{display:flex;flex-direction:column;line-height:1.3}
+.track b{font-size:.68rem;font-weight:600;letter-spacing:.14em}
+.track span{
+  font-size:.64rem;font-weight:300;color:rgba(244,241,234,.65);
+  max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mute-btn{
+  display:grid;place-items:center;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);
+  color:var(--cream);cursor:pointer;transition:border-color .25s,background .25s,transform .25s;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.mute-btn:hover{border-color:rgba(230,194,110,.6);background:rgba(230,194,110,.18);transform:scale(1.06)}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ============ KEYFRAMES ============ */
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* الموبايل — كل صورة تحت الثانية، والـ 3D يبقى شغّال */
+@media (max-width:640px){
+  .hero{padding-bottom:96px}
+  .hero-tag{letter-spacing:.2em}
+  .music-pill{left:12px;bottom:12px;padding:9px 12px}
+  .track span{max-width:110px}
+
+  .gallery-grid{
+    grid-template-columns:1fr;
+    max-width:400px;
+    margin-inline:auto;
+  }
+  .featured-card{width:100%;max-width:400px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001s!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001s!important;
+  }
+  .reveal{opacity:1!important;transform:none!important}
+  .card,.card:hover{transform:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<!-- Fixed background film -->
+<video class="bg-video" id="bgVideo" autoplay loop playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1">
+  <source src="bg-video.mp4" type="video/mp4">
+</video>
+<div class="bg-overlay" aria-hidden="true"></div>
+
+<main>
+  <!-- ============ HERO / PROFILE ============ -->
+  <section id="home" class="hero">
+    <div>
+      <div class="profile-wrap" id="profileWrap">
+        <div class="profile-float">
+          <div class="profile-glow" aria-hidden="true"></div>
+          <div class="profile-ring" id="profileRing">
+            <span class="ring-spin" aria-hidden="true"></span>
+            <img class="profile-img" src="بطة.jpg" alt="بطة — صورة الدائرة الرئيسية">
+          </div>
+        </div>
+      </div>
+      <div class="hero-text" id="heroText">
+        <p class="hero-kicker">Welcome to the Pond Empire</p>
+        <h1 class="hero-title gold-text">MR. DUCK</h1>
+        <p class="hero-sub"><span>The Boss of the Pond</span></p>
+        <p class="hero-tag">Impeccable feathers · Iron will · Endless soundtrack</p>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#gallery">Scroll</a>
+  </section>
+
+  <!-- ============ GALLERY ============ -->
+  <section id="gallery" class="section">
+    <div class="wrap">
+      <div class="featured reveal">
+        <article class="card glass featured-card">
+          <div class="card-media">
+            <img src="رجل%20.png" alt="صورة الرجل">
+          </div>
+          <div class="card-body">
+            <h3>الرجل</h3>
+            <span class="tag">الصورة السفلية</span>
+            <p>صورة الرجل أسفل المعرض.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <b>MR. DUCK — THE POND EMPIRE</b>
+  <p>Soundtrack: King Von — “Took Her To The O” · on an endless loop</p>
+  <p>Images, video and audio provided by the page owner · all rights belong to their respective owners</p>
+  <p>© 2026 Mr. Duck · Crafted with glass, light and motion</p>
+</footer>
+
+<!-- Music control -->
+<div class="music-pill glass" id="musicPill">
+  <div class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <div class="track"><b>KING VON</b><span>Took Her To The O</span></div>
+  <button class="mute-btn" id="muteBtn" type="button" aria-label="Toggle music">
+    <svg id="iconOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/>
+    </svg>
+    <svg id="iconOff" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/>
+      <line x1="16" y1="9" x2="21" y2="15"/><line x1="21" y1="9" x2="16" y2="15"/>
+    </svg>
+  </button>
+</div>
+
+<script>
+(function(){
+  var video   = document.getElementById('bgVideo');
+  var pill    = document.getElementById('musicPill');
+  var muteBtn = document.getElementById('muteBtn');
+  var iconOn  = document.getElementById('iconOn');
+  var iconOff = document.getElementById('iconOff');
+
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function startMedia(){
+    video.muted = false;
+    video.volume = 1;
+    video.play().then(refreshPill).catch(function(){
+      video.muted = false;
+    });
+  }
+
+  video.addEventListener('canplay', startMedia, {once:true});
+  video.addEventListener('pause', refreshPill);
+  video.addEventListener('play', refreshPill);
+  startMedia();
+
+  /* ---- music UI ---- */
+  function refreshPill(){
+    var silent = video.muted || video.paused;
+    pill.classList.toggle('is-muted', silent);
+    iconOn.style.display  = silent ? 'none'  : 'block';
+    iconOff.style.display = silent ? 'block' : 'none';
+  }
+
+  muteBtn.addEventListener('click', function(){
+    if (video.paused) { video.play().catch(function(){}); }
+    else { video.muted = !video.muted; }
+    refreshPill();
+  });
+  refreshPill();
+
+  /* ---- reveal on scroll ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ============ 3D على كل الصور — ماوس + لمس ============ */
+  if (!reduced){
+
+    /* parallax الهيرو (ماوس فقط) */
+    var wrap = document.getElementById('profileWrap');
+    var heroText = document.getElementById('heroText');
+    var tx = 0, ty = 0, cx = 0, cy = 0;
+    window.addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') return;
+      tx = (e.clientX / innerWidth  - .5) * 26;
+      ty = (e.clientY / innerHeight - .5) * 18;
+    });
+    (function loop(){
+      cx += (tx - cx) * .06;
+      cy += (ty - cy) * .06;
+      if (wrap)     wrap.style.transform     = 'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)';
+      if (heroText) heroText.style.transform = 'translate3d(' + (-cx * .4).toFixed(2) + 'px,' + (-cy * .4).toFixed(2) + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
+
+    /* تطبيق الميلان على عنصر بناءً على إحداثيات داخل حدوده */
+    function tilt(el, clientX, clientY, maxX, maxY){
+      var r  = el.getBoundingClientRect();
+      var px = (clientX - r.left) / r.width  - .5;
+      var py = (clientY - r.top)  / r.height - .5;
+      el.style.setProperty('--rx', (-py * maxX).toFixed(2) + 'deg');
+      el.style.setProperty('--ry', ( px * maxY).toFixed(2) + 'deg');
+      el.style.setProperty('--mx', ((px + .5) * 100).toFixed(1) + '%');
+      el.style.setProperty('--my', ((py + .5) * 100).toFixed(1) + '%');
+    }
+    function reset(el){
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.style.setProperty('--mx', '50%');
+      el.style.setProperty('--my', '50%');
+      el.classList.remove('is-active');
+    }
+
+    /* كل البطاقات: الأربع + المربعة — نفس القوة */
+    document.querySelectorAll('.card').forEach(function(card){
+      card.addEventListener('pointerenter', function(){ card.classList.add('is-active'); });
+      card.addEventListener('pointermove', function(e){
+        tilt(card, e.clientX, e.clientY, 14, 16);
+      });
+      card.addEventListener('pointerleave', function(){ reset(card); });
+
+      /* دعم اللمس: تحريك الإصبع فوق الصورة يحرّكها */
+      card.addEventListener('touchstart', function(){
+        card.classList.add('is-active');
+      }, {passive:true});
+      card.addEventListener('touchmove', function(e){
+        var t = e.touches[0];
+        if (!t) return;
+        tilt(card, t.clientX, t.clientY, 14, 16);
+      }, {passive:true});
+      card.addEventListener('touchend', function(){ reset(card); }, {passive:true});
+      card.addEventListener('touchcancel', function(){ reset(card); }, {passive:true});
+    });
+
+    /* الدائرة */
+    var ring = document.getElementById('profileRing');
+    if (ring){
+      ring.style.transformStyle = 'preserve-3d';
+      ring.addEventListener('pointermove', function(e){
+        tilt(ring, e.clientX, e.clientY, 10, 12);
+      });
+      ring.addEventListener('pointerleave', function(){ reset(ring); });
+    }
+  }
+})();
+</script>
+</body>
+</html>
